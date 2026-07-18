@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMEN | Luxury Cinematic Photography Studio</title>
+    <meta name="description" content="LUMEN Luxury Photography Studio - Professional cinematic photography">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+       :root {
+            --color-black: #0a0a0a;
+            --color-black-light: #0f0f0f;
+            --color-black-lighter: #141414;
+            --color-nude: #c9a87c;
+            --color-nude-light: #dcc9a8;
+            --color-white: #f0ebe5;
+            --color-gray: #8a8a8a;
+            --color-gray-dark: #555555;
+            --font-primary: 'Vazirmatn', 'Tahoma', sans-serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow-glow: 0 0 60px rgba(201, 168, 124, 0.12);
+            --shadow-card: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.8;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        img { max-width: 100%; display: block; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+        .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+        @media (min-width: 768px) { .container { padding: 0 80px; } }
+        @media (min-width: 1024px) { .container { padding: 0 100px; } }
+
+        /* NAVIGATION - Clean Single List */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 24px 0;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(201, 168, 124, 0.06);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+        }
+        @media (min-width: 768px) { .nav-container { padding: 0 80px; } }
+        @media (min-width: 1024px) { .nav-container { padding: 0 100px; } }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 200;
+            color: var(--color-nude);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+        @media (min-width: 1024px) { 
+            .nav-links { display: flex; }
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--color-gray);
+            position: relative;
+            padding: 4px 0;
+            transition: var(--transition-smooth);
+            letter-spacing: 1px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; right: 0;
+            width: 0; height: 1px;
+            background: var(--color-nude);
+            transition: var(--transition-smooth);
+        }
+        .nav-link:hover, .nav-link.active { color: var(--color-nude); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .nav-cta {
+            display: none;
+            padding: 12px 32px;
+            border: 1px solid var(--color-nude);
+            color: var(--color-nude);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+        .nav-cta:hover {
+            background: var(--color-nude);
+            color: var(--color-black);
+            box-shadow: var(--shadow-glow);
+        }
+        @media (min-width: 1024px) { .nav-cta { display: inline-block; } }
+
+        .nav-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 24px; height: 1.5px;
+            background: var(--color-nude);
+            transition: var(--transition-smooth);
+        }
+        .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+        .nav-toggle.active span:nth-child(2) { opacity: 0; }
+        .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+        @media (min-width: 1024px) { .nav-toggle { display: none; } }
+
+        .nav-links.mobile-open {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0; right: 0; bottom: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(30px);
+            padding: 100px 48px 48px;
+            gap: 24px;
+            z-index: 999;
+        }
+        .nav-links.mobile-open .nav-link { font-size: 1.2rem; }
+
+        /* HERO - Full Screen Slider */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-slider { position: absolute; inset: 0; z-index: 0; }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .hero-slide.active { opacity: 1; }
+        .hero-slide img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.35) contrast(1.2) saturate(0.8);
+            transform: scale(1.1);
+            animation: heroZoom 15s ease-in-out infinite alternate;
+        }
+        @keyframes heroZoom {
+            0% { transform: scale(1.1); }
+            100% { transform: scale(1.25); }
+        }
+        .hero-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10, 10, 10, 0.4) 0%,
+                rgba(10, 10, 10, 0.1) 30%,
+                rgba(10, 10, 10, 0.7) 70%,
+                rgba(10, 10, 10, 0.95) 100%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 24px;
+            max-width: 900px;
+        }
+        .hero-subtitle {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--color-nude);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.5s forwards;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 100;
+            line-height: 1.1;
+            color: var(--color-white);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.9s forwards;
+        }
+        @media (min-width: 768px) { .hero-title { font-size: 5rem; } }
+        @media (min-width: 1024px) { .hero-title { font-size: 7rem; } }
+        @media (min-width: 1400px) { .hero-title { font-size: 8rem; } }
+        .hero-desc {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--color-gray);
+            margin-bottom: 48px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 1.3s forwards;
+        }
+        .hero-cta {
+            display: inline-block;
+            padding: 18px 56px;
+            background: transparent;
+            border: 1px solid var(--color-nude);
+            color: var(--color-nude);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 1.7s forwards;
+        }
+        .hero-cta:hover {
+            background: var(--color-nude);
+            color: var(--color-black);
+            box-shadow: 0 0 40px rgba(201, 168, 124, 0.3);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-dots {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            gap: 12px;
+        }
+        .hero-dot {
+            width: 40px; height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .hero-dot.active { background: var(--color-nude); width: 60px; }
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 60px; height: 60px;
+            border: 1px solid rgba(201, 168, 124, 0.2);
+            background: rgba(10, 10, 10, 0.3);
+            color: var(--color-nude);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+        .hero-arrow:hover {
+            background: rgba(201, 168, 124, 0.1);
+            border-color: var(--color-nude);
+        }
+        .hero-arrow svg { width: 24px; height: 24px; }
+        .hero-arrow-prev { left: 40px; }
+        .hero-arrow-next { right: 40px; }
+        @media (max-width: 768px) { .hero-arrow { display: none; } .hero-dots { bottom: 60px; } }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        .scroll-indicator span {
+            display: block;
+            width: 1px; height: 60px;
+            background: linear-gradient(to bottom, var(--color-nude), transparent);
+            animation: scrollPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* SECTION COMMON */
+        section { padding: 120px 0; }
+        @media (min-width: 768px) { section { padding: 160px 0; } }
+        @media (min-width: 1024px) { section { padding: 200px 0; } }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--color-nude);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .section-label::before, .section-label::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px; height: 1px;
+            background: rgba(201, 168, 124, 0.2);
+        }
+        .section-label::before { right: calc(100% + 20px); }
+        .section-label::after { left: calc(100% + 20px); }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 100;
+            color: var(--color-white);
+            line-height: 1.2;
+        }
+        @media (min-width: 768px) { .section-title { font-size: 3.5rem; } }
+        @media (min-width: 1024px) { .section-title { font-size: 4.5rem; } }
+
+        /* ABOUT */
+        .about { background: var(--color-black); }
+        .about-grid { display: grid; gap: 64px; align-items: center; }
+        @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 100px; } }
+        .about-image { position: relative; overflow: hidden; }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(201, 168, 124, 0.15);
+            transform: translate(20px, 20px);
+            z-index: 0;
+            transition: var(--transition-smooth);
+        }
+        .about-image:hover::before { transform: translate(30px, 30px); }
+        .about-image img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: var(--transition-slow);
+        }
+        .about-image:hover img { filter: grayscale(0%); transform: scale(1.03); }
+        .about-content .section-label, .about-content .section-title { text-align: right; }
+        .about-content .section-label::before, .about-content .section-label::after { display: none; }
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--color-gray);
+            margin-bottom: 24px;
+            line-height: 2.2;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+            padding-top: 48px;
+            border-top: 1px solid rgba(201, 168, 124, 0.08);
+        }
+        .stat { text-align: center; }
+        .stat-number { display: block; font-size: 2.5rem; font-weight: 100; color: var(--color-nude); margin-bottom: 8px; }
+        .stat-label { font-size: 0.85rem; color: var(--color-gray); }
+
+        /* SERVICES */
+        .services { background: var(--color-black-light); }
+        .services-grid { display: grid; gap: 24px; }
+        @media (min-width: 640px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+        .service-card {
+            background: var(--color-black);
+            border: 1px solid rgba(201, 168, 124, 0.06);
+            padding: 0;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-nude), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+        .service-card:hover {
+            border-color: rgba(201, 168, 124, 0.15);
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-glow);
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-image { width: 100%; aspect-ratio: 16/10; overflow: hidden; margin-bottom: 0; }
+        .service-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(50%);
+            transition: var(--transition-slow);
+        }
+        .service-card:hover .service-image img { filter: grayscale(0%); transform: scale(1.1); }
+        .service-content { padding: 40px 32px; }
+        .service-icon { width: 56px; height: 56px; margin: 0 auto 20px; color: var(--color-nude); opacity: 0.6; transition: var(--transition-smooth); }
+        .service-card:hover .service-icon { opacity: 1; transform: scale(1.1); }
+        .service-icon svg { width: 100%; height: 100%; }
+        .service-card h3 { font-size: 1.3rem; font-weight: 400; color: var(--color-white); margin-bottom: 12px; }
+        .service-card p { font-size: 0.9rem; color: var(--color-gray); line-height: 2; }
+
+        /* WEDDING */
+        .wedding {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0;
+        }
+        .wedding-bg { position: absolute; inset: 0; z-index: 0; }
+        .wedding-bg video { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3) contrast(1.1); }
+        .wedding-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10, 10, 10, 0.5) 0%,
+                rgba(10, 10, 10, 0.2) 50%,
+                rgba(10, 10, 10, 0.8) 100%
+            );
+        }
+        .wedding-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 120px 24px;
+            max-width: 900px;
+        }
+        .wedding-content .section-label { color: var(--color-nude); }
+        .wedding-content .section-title { margin-bottom: 32px; }
+        .wedding-desc {
+            font-size: 1.1rem;
+            color: var(--color-gray);
+            margin-bottom: 56px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 2;
+        }
+        .play-btn {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 124, 0.3);
+            background: rgba(201, 168, 124, 0.05);
+            color: var(--color-nude);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: var(--transition-smooth);
+            position: relative;
+            cursor: pointer;
+        }
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 124, 0.08);
+            animation: pulseRing 3s ease-in-out infinite;
+        }
+        .play-btn::after {
+            content: '';
+            position: absolute;
+            inset: -24px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 124, 0.04);
+            animation: pulseRing 3s ease-in-out 0.5s infinite;
+        }
+        .play-btn:hover {
+            background: rgba(201, 168, 124, 0.15);
+            border-color: var(--color-nude);
+            transform: scale(1.1);
+            box-shadow: var(--shadow-glow);
+        }
+        .play-btn svg { width: 32px; height: 32px; margin-right: -4px; }
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.2; }
+        }
+        .video-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+        .video-modal.active { opacity: 1; visibility: visible; }
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.97);
+            backdrop-filter: blur(20px);
+        }
+        .modal-content {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 1100px;
+            transform: scale(0.9);
+            transition: var(--transition-smooth);
+        }
+        .video-modal.active .modal-content { transform: scale(1); }
+        .modal-close {
+            position: absolute;
+            top: -56px; right: 0;
+            width: 48px; height: 48px;
+            color: var(--color-nude);
+            transition: var(--transition-smooth);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .modal-close:hover { transform: rotate(90deg); color: var(--color-white); }
+        .modal-close svg { width: 100%; height: 100%; }
+        .modal-video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(201, 168, 124, 0.1);
+        }
+        .modal-video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+        /* PORTFOLIO */
+        .portfolio { background: var(--color-black); }
+        .portfolio-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 64px;
+        }
+        .filter-btn {
+            padding: 12px 32px;
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            border: 1px solid transparent;
+            background: transparent;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            color: var(--color-nude);
+            border-color: rgba(201, 168, 124, 0.25);
+        }
+        .filter-btn.active { background: rgba(201, 168, 124, 0.05); }
+        .portfolio-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+        @media (min-width: 768px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+        @media (min-width: 1024px) { .portfolio-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+        .portfolio-item { position: relative; overflow: hidden; aspect-ratio: 3/4; cursor: pointer; }
+        .portfolio-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            filter: grayscale(30%);
+        }
+        .portfolio-item:hover img { transform: scale(1.12); filter: grayscale(0%); }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(10, 10, 10, 0.95) 0%,
+                rgba(10, 10, 10, 0.4) 50%,
+                transparent 100%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-category {
+            font-size: 0.75rem;
+            color: var(--color-nude);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .portfolio-overlay h3 { font-size: 1.2rem; font-weight: 300; color: var(--color-white); }
+        .portfolio-item.hidden { display: none; }
+        .portfolio-item.show { animation: portfolioFadeIn 0.6s ease forwards; }
+        @keyframes portfolioFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* TEAM */
+        .team { background: var(--color-black-light); }
+        .team-grid { display: grid; gap: 32px; grid-template-columns: repeat(2, 1fr); }
+        @media (min-width: 768px) { .team-grid { grid-template-columns: repeat(4, 1fr); gap: 40px; } }
+        .team-card { text-align: center; transition: var(--transition-smooth); }
+        .team-image { position: relative; overflow: hidden; margin-bottom: 24px; aspect-ratio: 3/4; }
+        .team-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: var(--transition-slow);
+        }
+        .team-card:hover .team-image img { filter: grayscale(0%); transform: scale(1.05); }
+        .team-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(201, 168, 124, 0.08);
+            transition: var(--transition-smooth);
+        }
+        .team-card:hover .team-image::after {
+            border-color: rgba(201, 168, 124, 0.25);
+            inset: 12px;
+        }
+        .team-info h3 { font-size: 1.2rem; font-weight: 400; color: var(--color-white); margin-bottom: 4px; }
+        .team-info p { font-size: 0.9rem; color: var(--color-gray); margin-bottom: 16px; }
+        .team-social { display: flex; justify-content: center; gap: 16px; }
+        .team-social a { width: 36px; height: 36px; color: var(--color-gray); transition: var(--transition-smooth); }
+        .team-social a:hover { color: var(--color-nude); transform: translateY(-3px); }
+        .team-social svg { width: 100%; height: 100%; }
+        
+
+.team-social a[href*="instagram"]:hover{
+    color:#AE926C;
+}
+.team-social a[href*="instagram"] svg{
+    fill:#AE926C !important;
+    stroke:#AE926C !important;
+}
+
+        /* PRICING */
+        .pricing { background: var(--color-black); }
+        .pricing-grid { display: grid; gap: 32px; max-width: 1100px; margin: 0 auto; }
+        @media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+        .pricing-card {
+            background: var(--color-black-light);
+            border: 1px solid rgba(201, 168, 124, 0.06);
+            padding: 0;
+            text-align: center;
+            position: relative;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+        .pricing-card:hover {
+            border-color: rgba(201, 168, 124, 0.15);
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-card);
+        }
+        .pricing-card.featured {
+            border-color: rgba(201, 168, 124, 0.15);
+            background: var(--color-black-lighter);
+            transform: scale(1.05);
+        }
+        .pricing-card.featured:hover { transform: scale(1.05) translateY(-12px); }
+        .pricing-badge {
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--color-nude);
+            color: var(--color-black);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 8px 28px;
+            letter-spacing: 3px;
+            z-index: 2;
+        }
+        .pricing-image { width: 100%; aspect-ratio: 16/10; overflow: hidden; }
+        .pricing-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(50%);
+            transition: var(--transition-slow);
+        }
+        .pricing-card:hover .pricing-image img { filter: grayscale(0%); transform: scale(1.1); }
+        .pricing-body { padding: 40px 32px; }
+        .pricing-header {
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(201, 168, 124, 0.08);
+        }
+        .pricing-header h3 { font-size: 1.4rem; font-weight: 300; color: var(--color-white); margin-bottom: 16px; }
+        .pricing-price { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+        .price { font-size: 3rem; font-weight: 100; color: var(--color-nude); }
+        .currency { font-size: 1rem; color: var(--color-gray); }
+        .pricing-features { list-style: none; margin-bottom: 32px; }
+        .pricing-features li {
+            font-size: 0.95rem;
+            color: var(--color-gray);
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(201, 168, 124, 0.04);
+        }
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-btn {
+            display: inline-block;
+            padding: 16px 48px;
+            border: 1px solid var(--color-nude);
+            color: var(--color-nude);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            transition: var(--transition-smooth);
+        }
+        .pricing-btn:hover {
+            background: var(--color-nude);
+            color: var(--color-black);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* FAQ */
+        .faq { background: var(--color-black-light); }
+        .faq-list { max-width: 900px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid rgba(201, 168, 124, 0.06); overflow: hidden; }
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 0;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--color-white);
+            text-align: right;
+            transition: var(--transition-smooth);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .faq-question:hover { color: var(--color-nude); }
+        .faq-icon {
+            width: 24px; height: 24px;
+            color: var(--color-nude);
+            flex-shrink: 0;
+            margin-right: 20px;
+            transition: var(--transition-smooth);
+        }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-icon svg { width: 100%; height: 100%; }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.6s ease;
+        }
+        .faq-item.active .faq-answer { max-height: 400px; padding-bottom: 28px; }
+        .faq-answer p { font-size: 1rem; color: var(--color-gray); line-height: 2.2; padding-left: 44px; }
+
+        /* GALLERY */
+        .gallery { background: var(--color-black); padding-bottom: 80px; }
+        .gallery-masonry {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 220px;
+        }
+        @media (min-width: 768px) { .gallery-masonry { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 280px; gap: 20px; } }
+        @media (min-width: 1024px) { .gallery-masonry { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 320px; } }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 4px; cursor: pointer; }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            filter: grayscale(40%);
+        }
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+        .gallery-item.tall { grid-row: span 2; }
+        .gallery-item.wide { grid-column: span 2; }
+        @media (max-width: 767px) { .gallery-item.wide { grid-column: span 2; } .gallery-item.tall { grid-row: span 2; } }
+
+        /* BLOG */
+        .blog { background: var(--color-black-light); }
+        .blog-grid { display: grid; gap: 40px; }
+        @media (min-width: 640px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
+        .blog-card {
+            background: var(--color-black);
+            border: 1px solid rgba(201, 168, 124, 0.04);
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+        .blog-card:hover {
+            border-color: rgba(201, 168, 124, 0.12);
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-card);
+        }
+        .blog-image { position: relative; overflow: hidden; aspect-ratio: 16/10; }
+        .blog-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+            filter: grayscale(30%);
+        }
+        .blog-card:hover .blog-image img { transform: scale(1.1); filter: grayscale(0%); }
+        .blog-content { padding: 32px 28px; }
+        .blog-category {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--color-nude);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            padding: 6px 16px;
+            border: 1px solid rgba(201, 168, 124, 0.12);
+        }
+        .blog-content h3 { font-size: 1.2rem; font-weight: 400; color: var(--color-white); margin-bottom: 16px; line-height: 1.6; transition: var(--transition-smooth); }
+        .blog-card:hover .blog-content h3 { color: var(--color-nude); }
+        .blog-content p { font-size: 0.95rem; color: var(--color-gray); line-height: 2; margin-bottom: 24px; }
+        .blog-readmore {
+            font-size: 0.85rem;
+            color: var(--color-nude);
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 6px;
+        }
+        .blog-readmore::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0; height: 1px;
+            background: var(--color-nude);
+            transition: var(--transition-smooth);
+        }
+        .blog-readmore:hover::after { width: 100%; }
+
+        /* CONTACT */
+        .contact {
+            position: relative;
+            background: var(--color-black);
+            padding: 120px 0 0;
+        }
+        .contact-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1920&q=80') center/cover;
+            opacity: 0.02;
+        }
+        .contact-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                var(--color-black) 0%,
+                transparent 50%,
+                var(--color-black) 100%
+            );
+        }
+        .contact-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            gap: 80px;
+            margin-bottom: 100px;
+        }
+        @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 100px; } }
+        .contact-info .section-label, .contact-info .section-title { text-align: right; }
+        .contact-info .section-label::before, .contact-info .section-label::after { display: none; }
+        .contact-desc {
+            font-size: 1.1rem;
+            color: var(--color-gray);
+            margin: 32px 0 48px;
+            line-height: 2.2;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--color-gray);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+        .contact-item:hover { color: var(--color-nude); }
+        .contact-item svg { width: 24px; height: 24px; color: var(--color-nude); flex-shrink: 0; }
+        .contact-social { display: flex; gap: 20px; }
+        .contact-social a {
+            width: 48px; height: 48px;
+            color: var(--color-gray);
+            border: 1px solid rgba(201, 168, 124, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+        .contact-social a:hover {
+            color: var(--color-nude);
+            border-color: var(--color-nude);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .contact-social svg { width: 20px; height: 20px; }
+        .contact-form-wrapper {
+            background: var(--color-black-light);
+            border: 1px solid rgba(201, 168, 124, 0.06);
+            padding: 48px 40px;
+        }
+        @media (min-width: 768px) { .contact-form-wrapper { padding: 56px 48px; } }
+        .form-group { position: relative; margin-bottom: 32px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 18px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(201, 168, 124, 0.12);
+            color: var(--color-white);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-bottom-color: var(--color-nude); }
+        .form-group label {
+            position: absolute;
+            right: 0;
+            top: 18px;
+            color: var(--color-gray);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group select:focus + label,
+        .form-group select:valid + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            font-size: 0.8rem;
+            color: var(--color-nude);
+        }
+        .form-group select { appearance: none; cursor: pointer; }
+        .form-group select option { background: var(--color-black-light); color: var(--color-white); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--color-nude);
+            color: var(--color-black);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .form-submit:hover {
+            background: var(--color-nude-light);
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        /* PROFESSIONAL FOOTER */
+        .footer-main {
+            position: relative;
+            z-index: 2;
+            background: var(--color-black-light);
+            border-top: 1px solid rgba(201, 168, 124, 0.06);
+            padding: 80px 0 40px;
+        }
+        .footer-grid {
+            display: grid;
+            gap: 48px;
+            grid-template-columns: 1fr;
+            margin-bottom: 60px;
+        }
+        @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+        .footer-brand .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 200;
+            color: var(--color-nude);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: var(--color-gray);
+            line-height: 2;
+            max-width: 300px;
+        }
+        .footer-column h4 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-white);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 14px; }
+        .footer-column ul li a {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        .footer-column ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; right: 0;
+            width: 0; height: 1px;
+            background: var(--color-nude);
+            transition: var(--transition-smooth);
+        }
+        .footer-column ul li a:hover { color: var(--color-nude); padding-right: 8px; }
+        .footer-column ul li a:hover::after { width: 100%; }
+        .footer-bottom {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(201, 168, 124, 0.06);
+        }
+        .footer-bottom-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .footer-bottom-inner { flex-direction: row; justify-content: space-between; }
+        }
+        .copyright { font-size: 0.85rem; color: var(--color-gray-dark); letter-spacing: 1px; }
+        .footer-brand-name {
+            font-size: 1.2rem;
+            font-weight: 200;
+            color: var(--color-nude);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal { opacity: 0; transform: translateY(60px); transition: var(--transition-slow); }
+        .reveal-left { opacity: 0; transform: translateX(-60px); transition: var(--transition-slow); }
+        .reveal-right { opacity: 0; transform: translateX(60px); transition: var(--transition-slow); }
+        .reveal-scale { opacity: 0; transform: scale(0.9); transition: var(--transition-slow); }
+        .reveal-rotate { opacity: 0; transform: rotate(-5deg) scale(0.95); transition: var(--transition-slow); }
+        .reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-scale.visible, .reveal-rotate.visible {
+            opacity: 1;
+            transform: translate(0) scale(1) rotate(0);
+        }
+        .services-grid .service-card:nth-child(1) { transition-delay: 0s; }
+        .services-grid .service-card:nth-child(2) { transition-delay: 0.1s; }
+        .services-grid .service-card:nth-child(3) { transition-delay: 0.2s; }
+        .services-grid .service-card:nth-child(4) { transition-delay: 0.3s; }
+        .services-grid .service-card:nth-child(5) { transition-delay: 0.4s; }
+        .team-grid .team-card:nth-child(1) { transition-delay: 0s; }
+        .team-grid .team-card:nth-child(2) { transition-delay: 0.1s; }
+        .team-grid .team-card:nth-child(3) { transition-delay: 0.2s; }
+        .team-grid .team-card:nth-child(4) { transition-delay: 0.3s; }
+        .pricing-grid .pricing-card:nth-child(1) { transition-delay: 0s; }
+        .pricing-grid .pricing-card:nth-child(2) { transition-delay: 0.15s; }
+        .pricing-grid .pricing-card:nth-child(3) { transition-delay: 0.3s; }
+        .blog-grid .blog-card:nth-child(1) { transition-delay: 0s; }
+        .blog-grid .blog-card:nth-child(2) { transition-delay: 0.1s; }
+        .blog-grid .blog-card:nth-child(3) { transition-delay: 0.2s; }
+        .blog-grid .blog-card:nth-child(4) { transition-delay: 0.3s; }
+        .blog-grid .blog-card:nth-child(5) { transition-delay: 0.4s; }
+        .blog-grid .blog-card:nth-child(6) { transition-delay: 0.5s; }
+
+        @media (max-width: 767px) {
+            .pricing-card.featured { transform: scale(1); }
+            .pricing-card.featured:hover { transform: scale(1) translateY(-12px); }
+            .gallery-masonry { grid-auto-rows: 160px; }
+            .about-stats { grid-template-columns: 1fr; gap: 20px; }
+            .stat { text-align: right; display: flex; align-items: center; gap: 16px; }
+            .stat-number { margin-bottom: 0; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--color-black); }
+        ::-webkit-scrollbar-thumb { background: rgba(201, 168, 124, 0.15); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(201, 168, 124, 0.35); }
+        ::selection { background: rgba(201, 168, 124, 0.25); color: var(--color-white); }
+        .keyboard-navigation *:focus { outline: 2px solid var(--color-nude); outline-offset: 4px; }
+    </style>
+</head>
+<body>
+    <!-- Navigation - Clean Single List -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Liora Studio</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active" style="font-size: 16px;">صفحه اصلی</a></li>
+                <li><a href="#about" class="nav-link"  style="font-size: 16px;">درباره ما</a></li>
+                <li><a href="#services" class="nav-link"  style="font-size: 16px;">خدمات</a></li>
+                <li><a href="#portfolio" class="nav-link"  style="font-size: 16px;">نمونه کارها</a></li>
+                <li><a href="#pricing" class="nav-link"  style="font-size: 16px;">قیمت‌ها</a></li>
+                <li><a href="#contact" class="nav-link"  style="font-size: 16px;">تماس</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="منو"  style="font-size: 16px;">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="#contact" class="nav-cta">رزرو وقت</a>
+        </div>
+    </nav>
+
+    <!-- Hero - Full Screen Slider -->
+    <section class="hero" id="hero">
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80" alt="Luxury Wedding Photography" loading="eager">
+                <div class="hero-slide-overlay"></div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://i.pinimg.com/1200x/c5/52/c9/c552c939588f314290e5cc04d9d9820a.jpg">
+                <div class="hero-slide-overlay"></div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://i.pinimg.com/1200x/77/2d/68/772d685022a7a9a4b6b4ee7a747a48a8.jpg" alt="Family Photography Golden Hour" loading="eager">
+                <div class="hero-slide-overlay"></div>
+            </div>
+            <div class="hero-slide">
+                <img src="https://i.pinimg.com/1200x/06/46/5f/06465f63dbfa892fba2c91591768754e.jpg" alt="Child Photography Studio" loading="eager">
+                <div class="hero-slide-overlay"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-subtitle" style="font-size: 20px;">استودیو عکاسی سینمایی</p>
+            <h1 class="hero-title" style="font-size: 92px;">هر لحظه یک اثر هنری</h1>
+            <p class="hero-desc">ثبت لحظات بی‌نظیر زندگی با سبکی سینمایی و لوکس</p>
+            <a href="#contact" class="hero-cta">نمونه کار ها</a>
+        </div>
+        <div class="hero-dots" id="heroDots">
+            <button class="hero-dot active" data-slide="0" aria-label="اسلاید ۱"></button>
+            <button class="hero-dot" data-slide="1" aria-label="اسلاید ۲"></button>
+            <button class="hero-dot" data-slide="2" aria-label="اسلاید ۳"></button>
+            <button class="hero-dot" data-slide="3" aria-label="اسلاید ۴"></button>
+        </div>
+        <button class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="اسلاید قبلی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="hero-arrow hero-arrow-next" id="heroNext" aria-label="اسلاید بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal-left">
+                    <img src="https://i.pinimg.com/736x/8f/5c/9d/8f5c9d04c74dd1d606fc3779b17de7ae.jpg" alt="About Studio" loading="lazy" style="height: 560px; width: 600px; border-radius: 12px;">
+                </div>
+                <div class="about-content reveal-right">
+                    <span class="section-label" style=" display: flex;
+    justify-content: center;">درباره ما</span>
+                    <h2 class="section-title" style="text-align: center; font-size: 40px;" ><strong>هنر در خدمت احساس </strong></h2>
+                    <p class="about-text" style="text-align: center;">
+                      استودیو Liora با بیش از یک دهه تجربه در عکاسی حرفه‌ای، لحظات خاص شما را با نگاهی هنرمندانه ثبت می‌کند.
+ما با ترکیب خلاقیت، نورپردازی حرفه‌ای و تکنیک‌های روز، خاطرات شما را به تصاویری ماندگار تبدیل می‌کنیم.
+هر لحظه از زندگی شما ارزش ثبت شدن دارد؛ ما این لحظات را با بالاترین کیفیت به یک اثر هنری تبدیل می‌کنیم.
+                    </p>
+                    <p class="about-text" style="text-align: center;">
+                        تیم ما متشکل از برترین عکاسان و کارگردانان بصری است که با تجهیزات سینمایی و تکنیک‌های نوین، تصاویری خلق می‌کنند که برای همیشه ماندگار خواهند بود.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">+12</span>
+                            <span class="stat-label">سال تجربه</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">+5000</span>
+                            <span class="stat-label">پروژه موفق</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">+140</span>
+                            <span class="stat-label">جایزه بین‌المللی</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">خدمات ما</span>
+                <h2 class="section-title" style="font-size: 40px;"><strong>تخصص ها </strong></h2>
+            </div>
+            <div class="services-grid" >
+                <div class="service-card reveal" style=" border-radius: 12px;">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/1200x/18/5f/cb/185fcb4a52fa3275c7a9fe888a76ce3a.jpg" alt="Child Photography" loading="lazy" >
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+                            </svg>
+                        </div>
+                        <h3>عکاسی کودک</h3>
+                        <p>ثبت لحظات ناب کودکی با نورپردازی نرم و کادرهای هنرمندانه</p>
+                    </div>
+                </div>
+                <div class="service-card reveal" style=" border-radius: 12px;">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/1200x/8e/78/00/8e7800f246f588baa0311e6571e088c1.jpg" alt="Family Photography" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3>عکاسی خانوادگی</h3>
+                        <p>ثبت گرمای عشق و صمیمیت خانواده در قاب‌های بی‌نظیر</p>
+                    </div>
+                </div>
+                <div class="service-card reveal" style=" border-radius: 12px;">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/1200x/e9/50/fb/e950fbace8f516314fd6fcaa7b70a52e.jpg" alt="Portrait Photography" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <h3>پرتره حرفه‌ای</h3>
+                        <p>پرتره‌هایی که شخصیت واقعی شما را به تصویر می‌کشند</p>
+                    </div>
+                </div>
+                <div class="service-card reveal" style=" border-radius: 12px;">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/736x/73/dd/5a/73dd5aeb0cc170ae27f31888a9971cf1.jpg" alt="Modeling Photography" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3>عکاسی مدلینگ</h3>
+                        <p>تصاویر حرفه‌ای برای پورتفولیو و کمپین‌های تبلیغاتی</p>
+                    </div>
+                </div>
+                <div class="service-card reveal" style=" border-radius: 12px;">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/1200x/52/b1/3c/52b13ccba5ebeb643d5af0cd7b10fad7.jpg" alt="Wedding Formal Photography" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <h3>فرمالیته عروس و داماد</h3>
+                        <p>ثبت عاشقانه‌ترین لحظات با سبکی سینمایی و بی‌نظیر</p>
+                    </div>
+                    </div>
+                <div class="service-card reveal" style=" border-radius: 12px;">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/736x/56/6a/9b/566a9b49233dd510b90a12e753b00000.jpg" alt="Modeling Photography" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3>ادیت و روتوش حرفه‌ای تصاویر</h3>
+                        <p>اصلاح رنگ، نور و جزئیات برای رسیدن به نتیجه‌ای حرفه‌ای</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding / Formal -->
+    <section class="wedding" id="wedding">
+        <div class="wedding-bg">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80">
+                <source src="https://www.pinterest.com/pin/691372980279477886/" type="video/mp4">
+            </video>
+            <div class="wedding-overlay"></div>
+        </div>
+        <div class="wedding-content">
+            <span class="section-label reveal">فرمالیته</span>
+            <h2 class="section-title reveal">ثبت عاشقانه‌ترین لحظه‌ها<br>به سبک سینمایی</h2>
+            <p class="wedding-desc reveal">هر عروسی یک داستان منحصر به فرد است. ما آن را با لنزهای سینمایی روایت می‌کنیم.</p>
+            <button class="play-btn reveal" id="playBtn" aria-label="پخش ویدیو">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="بستن">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="modal-video-wrapper">
+                <iframe id="modalVideo" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">نمونه کارها</span>
+              <h2 class="section-title" style="font-size: 40px !important;"><strong>گالری آثار</strong></h2>
+            </div>
+            <div class="portfolio-filters reveal">
+                <button class="filter-btn active" data-filter="all">همه</button>
+                <button class="filter-btn" data-filter="child">کودک</button>
+                <button class="filter-btn" data-filter="family">خانواده</button>
+                <button class="filter-btn" data-filter="portrait">پرتره</button>
+                <button class="filter-btn" data-filter="wedding">فرمالیته</button>
+            </div>
+            <div class="portfolio-grid" id="portfolioGrid">
+    
+    <div class="portfolio-item" data-category="wedding" style="border-radius:20px; overflow:hidden;">
+        <img src="https://i.pinimg.com/1200x/9e/7c/e6/9e7ce63f7e60f1cb5f7fa1c317762ad3.jpg" alt="Wedding" loading="lazy" style="border-radius:20px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">فرمالیته</span>
+            <h3>عروسی سینمایی</h3>
+        </div>
+    </div>
+
+    <div class="portfolio-item" data-category="child" style="border-radius:30px; overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80" alt="Child" loading="lazy" style="border-radius:20px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">کودک</span>
+            <h3>کودکانه</h3>
+        </div>
+    </div>
+
+    <div class="portfolio-item" data-category="portrait" style="border-radius:30px; overflow:hidden;">
+        <img src="https://i.pinimg.com/736x/f5/ee/65/f5ee658afc2d9b90d89187fe844fb45a.jpg" alt="Portrait" loading="lazy" style="border-radius:20px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">پرتره</span>
+            <h3>پرتره هنری</h3>
+        </div>
+    </div>
+
+    <div class="portfolio-item" data-category="family" style="border-radius:30px; overflow:hidden;">
+        <img src="https://i.pinimg.com/736x/da/79/bc/da79bc82836faf6d5352e59287fb5646.jpg" alt="Family" loading="lazy" style="border-radius:20px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">خانواده</span>
+            <h3>خانواده گرم</h3>
+        </div>
+    </div>
+
+    <div class="portfolio-item" data-category="wedding" style="border-radius:30px; overflow:hidden;">
+        <img src="https://i.pinimg.com/1200x/1b/95/05/1b9505eb88d66b77eebecc4048909a5e.jpg" alt="Wedding" loading="lazy" style="border-radius:20px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">فرمالیته</span>
+            <h3>لحظه عاشقانه</h3>
+        </div>
+    </div>
+
+    <div class="portfolio-item" data-category="child" style="border-radius:30px; overflow:hidden;">
+        <img src="https://i.pinimg.com/736x/3f/0f/37/3f0f37d5fc8e64b2fb27b8217e5a33c4.jpg" alt="Child" loading="lazy" style="border-radius:20px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">کودک</span>
+            <h3>لحظات شیرین</h3>
+        </div>
+    </div>
+
+    <div class="portfolio-item" data-category="portrait" style="border-radius:30px; overflow:hidden;">
+        <img src="https://i.pinimg.com/1200x/ed/1b/f4/ed1bf455ac9508d0a69808dbf5cbc9e0.jpg" alt="Portrait" loading="lazy" style="border-radius:20px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">پرتره</span>
+            <h3>چهره‌نگاری</h3>
+        </div>
+    </div>
+
+    <div class="portfolio-item" data-category="family" style="border-radius:30px; overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=800&q=80" alt="Family" loading="lazy" style="border-radius:15px; width:100%;">
+        <div class="portfolio-overlay">
+            <span class="portfolio-category">خانواده</span>
+            <h3>صمیمیت</h3>
+        </div>
+    </div>
+
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">تیم ما</span>
+                <h2 class="section-title" style="font-size: 37px;"><strong>هنرمندان Liora</strong></h2>
+                <div class="team-intro" style="width: 95%; margin: 0 auto 0 auto; padding: 40px 0 0 0; text-align: justify; color: #b0b0b0; font-family: sans-serif; line-height: 1.8; font-size: 1.15rem;">
+    <p style="margin: 0;">
+        داستان ما در سال <span style="color: #DCC9A8; font-weight: bold;">۱۳۹۸</span> با اشتیاق به ثبت لحظات آغاز شد؛ ما باور داشتیم هر تصویر روایتی عمیق است، پس در سال <span style="color: #DCC9A8; font-weight: bold;">۱۴۰۰</span> تیم خود را گسترش دادیم. در سال <span style="color: #DCC9A8; font-weight: bold;">۱۴۰۲</span> سبک اختصاصی خود را در تصویرسازی یافتیم و اکنون در سال <span style="color: #DCC9A8; font-weight: bold;">۱۴۰۵</span> با تکیه بر تجربه و نگاهی مدرن، مرزهای جدیدی را در هنر دیجیتال ترسیم می‌کنیم تا تجربه‌ای متفاوت خلق کنیم و پیوند عمیق تکنولوژی و هنر را به نمایش بگذاریم، مسیری روشن برای آینده‌ای بهتر با تلاش بی وقفه تیم ما در کنار شما همراهان 
+    </p>
+</div>
+            </div>
+            <div class="team-grid">
+               <div class="team-card reveal" style="grid-template-columns: repeat(auto-fit, 850px);
+    justify-content:center;">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Team Member" loading="lazy" style="border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h3>امیر حسینی</h3>
+                        <p>مدیر هنری و عکاس ارشد</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Team Member" loading="lazy" style="border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h3>سارا محمدی</h3>
+                        <p>عکاس پرتره و کودک</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80" alt="Team Member" loading="lazy" style="border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h3>رضا کریمی</h3>
+                        <p>کارگردان بصری و ویدیو</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-image">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80" alt="Team Member" loading="lazy" style="border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h3>نیلوفر رضایی</h3>
+                        <p>استایلیست و رتوشگر</p>
+                        <div class="team-social">
+                            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+<section class="pricing" id="pricing" style="margin-top: -100px; margin-bottom: 0 !important; padding-bottom: 0 !important;">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">بسته‌های ما</span>
+            <h2 class="section-title" style="font-size: 40px;"><strong>تعرفه ها</strong></h2>
+        </div>
+        <div class="pricing-grid">
+            <!-- کودک -->
+            <div class="pricing-card reveal">
+                <div class="pricing-image">
+                    <img src="https://i.pinimg.com/736x/da/f4/bb/daf4bba695d3ebd2e7ef542dea5c84d8.jpg" alt="Child Package" loading="lazy" style="border-radius: 15px;">
+                </div>
+                <div class="pricing-body">
+                    <div class="pricing-header">
+                        <h3>کودک</h3>
+                        <div class="pricing-price">
+                            <span class="price">۵,۰۰۰,۰۰۰</span>
+                            <span class="currency">تومان</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>۱ ساعت عکاسی</li>
+                        <li>۱۵ عکس رتوش‌شده</li>
+                        <li>۲ لباس متنوع</li>
+                        <li>۱ بک‌گراند</li>
+                        <li>آلبوم دیجیتال</li>
+                        <li>طراحی اختصاصی</li>
+                        <li>نورپردازی حرفه‌ای</li>
+                        <li>رتوش و ادیت</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">رزرو</a>
+                </div>
+            </div>
+
+            <!-- خانواده (محبوب) -->
+            <div class="pricing-card featured reveal" style="border: 2px solid #C9A87C; box-shadow: 0 0 20px rgba(201, 168, 124, 0.4);">
+                <div class="pricing-image">
+                    <img src="https://i.pinimg.com/736x/89/d1/a1/89d1a127431c94bbf9ccb552c90d0ce0.jpg" alt="Family Package" loading="lazy" style="border-radius: 15px;">
+                </div>
+                <div class="pricing-body">
+                    <div class="pricing-header">
+                        <h3>خانواده</h3>
+                        <div class="pricing-price">
+                            <span class="price">۷,۰۰۰,۰۰۰</span>
+                            <span class="currency">تومان</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>۲ ساعت عکاسی</li>
+                        <li>۳۰ عکس رتوش‌شده</li>
+                        <li>۳ لباس متنوع</li>
+                        <li>۲ بک‌گراند</li>
+                        <li>آلبوم دیجیتال + چاپ</li>
+                        <li>۱ دقیقه ویدیو سینمایی</li>
+                        <li>نورپردازی حرفه‌ای</li>
+                        <li>ادیت و اصلاح رنگ ویژه</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">رزرو</a>
+                </div>
+            </div>
+
+            <!-- VIP -->
+            <div class="pricing-card reveal">
+                <div class="pricing-image">
+                    <img src="https://i.pinimg.com/736x/2b/e7/88/2be788539da04a64c3159a530fd65170.jpg" alt="VIP Package" loading="lazy" style="border-radius: 15px;">
+                </div>
+                <div class="pricing-body">
+                    <div class="pricing-header">
+                        <h3>VIP</h3>
+                        <div class="pricing-price">
+                            <span class="price">۲۰,۰۰۰,۰۰۰</span>
+                            <span class="currency">تومان</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>۴ ساعت عکاسی</li>
+                        <li>۶۰ عکس رتوش‌شده</li>
+                        <li>لباس نامحدود</li>
+                        <li>بک‌گراند نامحدود</li>
+                        <li>آلبوم لوکس چاپی</li>
+                        <li>۳ دقیقه ویدیو سینمایی</li>
+                        <li>فرمالیته عروس و داماد</li>
+                        <li>لوکیشن خارجی</li>
+                    </ul>
+                    <a href="#contact" class="pricing-btn">رزرو</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Gallery -->
+<section class="gallery" id="gallery">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">گالری</span>
+            <h2 class="section-title" style="font-size: 40px;"><strong>لحظه های ماندگار</strong></h2>
+        </div>
+        <div class="gallery-masonry">
+            <!-- ردیف اول -->
+            <div class="gallery-item tall reveal"><img src="https://i.pinimg.com/1200x/ac/8b/2e/ac8b2ebeeb1178115f4629a2d0062ba3.jpg" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item wide reveal"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=800&q=80" alt="Gallery" loading="lazy"></div>
+            
+            <!-- ردیف دوم -->
+            <div class="gallery-item reveal"><img src="https://i.pinimg.com/736x/3e/9d/0b/3e9d0b489b12d8a2509a082cc773e27d.jpg" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item wide reveal"><img src="https://i.pinimg.com/736x/a6/85/b1/a685b170042f12eb257e0f833e450d1c.jpg" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item reveal"><img src="https://i.pinimg.com/1200x/39/86/97/398697630b6eabe68de24299e0c8f263.jpg" alt="Gallery" loading="lazy"></div>
+            
+            <!-- ردیف سوم -->
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=800&q=80" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item tall reveal"><img src="https://i.pinimg.com/736x/01/3e/58/013e589a67e28fff56ac50445e1ab1aa.jpg" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item reveal"><img src="https://i.pinimg.com/736x/ff/80/67/ff8067973715a0b82b74825eda1ca8c1.jpg" alt="Gallery" loading="lazy"></div>
+            
+            <!-- ردیف چهارم -->
+            <div class="gallery-item wide reveal"><img src="https://i.pinimg.com/736x/e6/f1/de/e6f1deae3b41f70f61e43597da0fad6c.jpg" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item reveal"><img src="https://i.pinimg.com/1200x/87/ec/bb/87ecbb8799e528ddd1ed8491946d58eb.jpg" alt="Gallery" loading="lazy"></div>
+            <div class="gallery-item reveal"><img src="https://i.pinimg.com/1200x/1e/b2/bf/1eb2bf6b4acd7b2771745d56ffa84d06.jpg" alt="Gallery" loading="lazy"></div>
+            
+            <!-- ردیف پنجم (عکس کشیده) -->
+            <div class="gallery-item reveal" style="grid-column: span 3;">
+                <img src="https://i.pinimg.com/1200x/5d/67/19/5d671959be2dc66d80cec8c934f0ed30.jpg" alt="Gallery" loading="lazy" style="width: 100%; height: auto;">
+            </div>
+        </div>
+    </div>
+</section>
+   <!-- Blog -->
+<section class="blog" id="blog">
+    <div class="container">
+        <div class="section-header reveal" style="text-align: center;">
+            <span class="section-label">مقالات</span>
+            <h2 class="section-title" style="font-size: 40px;"><strong>راهنمای عکاسی</strong></h2>
+        </div>
+        <div class="blog-grid">
+            <!-- Article 1 -->
+            <article class="blog-card reveal" style="text-align: center;">
+                <div class="blog-image">
+                    <img src="https://i.pinimg.com/1200x/7e/8b/01/7e8b01ee700a853272e19edb4d23cef9.jpg" alt="Child Photography Tips" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">راهنمای کودک</span>
+                    <h3>چگونه برای عکاسی کودک آماده شویم؟</h3>
+                    <p>نکات کلیدی برای آماده‌سازی کودک و محیط عکاسی تا بهترین نتیجه را بگیرید.</p>
+                    <a href="article-child.html" class="blog-readmore">ادامه مطلب</a>
+                </div>
+            </article>
+            <!-- Article 2 -->
+            <article class="blog-card reveal" style="text-align: center;">
+                <div class="blog-image">
+                    <img src="https://i.pinimg.com/1200x/76/f8/1f/76f81fd7594f2be951b5b3247f10ad34.jpg" alt="Wedding Locations" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">فرمالیته</span>
+                    <h3>بهترین لوکیشن‌های فرمالیته</h3>
+                    <p>معرفی زیباترین لوکیشن‌های عکاسی فرمالیته در تهران و اطراف آن.</p>
+                    <a href="article-locations.html" class="blog-readmore">ادامه مطلب</a>
+                </div>
+            </article>
+            <!-- Article 3 -->
+            <article class="blog-card reveal" style="text-align: center;">
+                <div class="blog-image">
+                    <img src="https://i.pinimg.com/736x/e1/bc/70/e1bc70d56b6e5c9cc524fc937b965ddf.jpg" alt="Posing Tips" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">پرتره</span>
+                    <h3>نکات ژست گرفتن برای عکاسی حرفه‌ای</h3>
+                    <p>راهنمای جامع ژست‌های حرفه‌ای برای عکاسی پرتره.</p>
+                    <a href="article-posing.html" class="blog-readmore">ادامه مطلب</a>
+                </div>
+            </article>
+            <!-- Article 4 -->
+            <article class="blog-card reveal" style="text-align: center;">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80" alt="Family Photography" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">خانواده</span>
+                    <h3>رازهای عکاسی خانوادگی حرفه‌ای</h3>
+                    <p>چگونه عکس‌های خانوادگی‌تان را از معمولی به خاص تبدیل کنید.</p>
+                    <a href="article-family.html" class="blog-readmore">ادامه مطلب</a>
+                </div>
+            </article>
+            <!-- Article 5 -->
+            <article class="blog-card reveal" style="text-align: center;">
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=800&q=80" alt="Lighting Tips" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">تکنیک</span>
+                    <h3>نورپردازی سینمایی در عکاسی</h3>
+                    <p>آشنایی با تکنیک‌های نورپردازی سینمایی و چگونگی استفاده از آن‌ها.</p>
+                    <a href="article-lighting.html" class="blog-readmore">ادامه مطلب</a>
+                </div>
+            </article>
+            <!-- Article 6 -->
+            <article class="blog-card reveal" style="text-align: center;">
+                <div class="blog-image">
+                    <img src="https://i.pinimg.com/1200x/71/35/b9/7135b95c80669a94cee673b5a02d4909.jpg" alt="Behind the Scenes" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-category">پشت صحنه</span>
+                    <h3>پشت صحنه یک پروژه فرمالیته</h3>
+                    <p>روایت کامل فرآیند یک پروژه فرمالیته از ابتدا تا انتها.</p>
+                    <a href="article-behind.html" class="blog-readmore">ادامه مطلب</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- دکمه مشاهده بیشتر -->
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="all-articles.html" style="display: inline-block; padding: 12px 30px; background-color: #C9A87C; color: #000000; text-decoration: none; border-radius: 25px; font-weight: bold; transition: 0.3s;">مشاهده مقالات بیشتر</a>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact -->
+    <footer class="contact" id="contact">
+        <div class="contact-bg">
+            <div class="contact-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <span class="section-label">تماس با ما</span>
+                    <h2 class="section-title" style="font-size: 40px;"><strong>همین حالا عکس بگیر!</strong></h2>
+                    <p class="contact-desc" >برای رزرو وقت یا دریافت مشاوره، می‌تونید از راه‌های مختلف با ما در ارتباط باشید.
+از طریق تماس تلفنی، ارسال پیام، یا ثبت تیکت در سایت، تیم Liora در سریع‌ترین زمان پاسخگوی شما خواهد بود.
+
+همچنین می‌تونید به صفحه اینستاگرام ما سر بزنید و نمونه کارها رو ببینید یا از طریق دایرکت با ما در ارتباط باشید.
+در صورت تمایل، امکان مراجعه حضوری هم فراهمه و می‌تونید از نزدیک با ما گفتگو کنید</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <span>۰۲۱-۸۸۷۷۶۶۵۵</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>info@lumen-studio.ir</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>تهران، خیابان ولیعصر، برج میلاد</span>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+                        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.13 1.521 5.828L.057 24l6.305-1.654a11.882 11.882 0 005.724 1.46h.006c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper reveal">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" required placeholder=" ">
+                            <label for="name">نام و نام خانوادگی</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" required placeholder=" ">
+                            <label for="phone">شماره تماس</label>
+                        </div>
+                        <div class="form-group">
+                            <select id="service" required>
+                                <option value="" disabled selected></option>
+                                <option value="child">عکاسی کودک</option>
+                                <option value="family">عکاسی خانوادگی</option>
+                                <option value="portrait">پرتره</option>
+                                <option value="modeling">مدلینگ</option>
+                                <option value="wedding">فرمالیته</option>
+                                <option value="vip">بسته VIP</option>
+                            </select>
+                            <label for="service">نوع خدمت</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" placeholder=" "></textarea>
+                            <label for="message">پیام شما</label>
+                        </div>
+                        <button type="submit" class="form-submit">ارسال درخواست</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Professional Footer -->
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-logo">Liora</span>
+                    <p>استودیو عکاسی سینمایی Liora با بیش از یک دهه تجربه
+لحظات خاص و بی‌نظیر زندگی شما را با هنر ثبت می‌کند.
+ما خاطرات شما را با نگاهی سینمایی و حرفه‌ای
+به آثاری ماندگار و ارزشمند تبدیل می‌کنیم.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>لینک‌ها</h4>
+                    <ul>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#services">خدمات</a></li>
+                        <li><a href="#portfolio">نمونه کارها</a></li>
+                        <li><a href="#pricing">تعرفه‌ها</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="#services">عکاسی کودک</a></li>
+                        <li><a href="#services">عکاسی خانوادگی</a></li>
+                        <li><a href="#services">پرتره حرفه‌ای</a></li>
+                        <li><a href="#services">فرمالیته</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>تماس</h4>
+                    <ul>
+                        <li><a href="tel:02188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
+                        <li><a href="mailto:info@lumen-studio.ir">info@lumen-studio.ir</a></li>
+                        <li><a href="#contact">فرم تماس</a></li>
+                        <li><a href="#faq">سوالات متداول</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="copyright">© ۱۴۰۳ LUMEN Studio. تمامی حقوق محفوظ است.</p>
+                    <span class="footer-brand-name">LUMEN</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+            const navLinkItems = document.querySelectorAll('.nav-link');
+            const heroSlider = document.getElementById('heroSlider');
+            const heroSlides = document.querySelectorAll('.hero-slide');
+            const heroDots = document.querySelectorAll('.hero-dot');
+            const heroPrev = document.getElementById('heroPrev');
+            const heroNext = document.getElementById('heroNext');
+            const playBtn = document.getElementById('playBtn');
+            const videoModal = document.getElementById('videoModal');
+            const modalBackdrop = document.getElementById('modalBackdrop');
+            const modalClose = document.getElementById('modalClose');
+            const modalVideo = document.getElementById('modalVideo');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const faqItems = document.querySelectorAll('.faq-item');
+            const contactForm = document.getElementById('contactForm');
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-rotate');
+
+            // Hero Slider
+            let currentSlide = 0;
+            let slideInterval;
+            const slideDuration = 5000;
+            const totalSlides = heroSlides.length;
+
+            function showSlide(index) {
+                heroSlides.forEach(slide => slide.classList.remove('active'));
+                heroDots.forEach(dot => dot.classList.remove('active'));
+                if (index >= totalSlides) currentSlide = 0;
+                else if (index < 0) currentSlide = totalSlides - 1;
+                else currentSlide = index;
+                heroSlides[currentSlide].classList.add('active');
+                heroDots[currentSlide].classList.add('active');
+            }
+            function nextSlide() { showSlide(currentSlide + 1); }
+            function prevSlide() { showSlide(currentSlide - 1); }
+            function startSlideTimer() { slideInterval = setInterval(nextSlide, slideDuration); }
+            function stopSlideTimer() { clearInterval(slideInterval); }
+
+            if (heroSlides.length > 0) {
+                startSlideTimer();
+                if (heroNext) heroNext.addEventListener('click', () => { stopSlideTimer(); nextSlide(); startSlideTimer(); });
+                if (heroPrev) heroPrev.addEventListener('click', () => { stopSlideTimer(); prevSlide(); startSlideTimer(); });
+                heroDots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => { stopSlideTimer(); showSlide(index); startSlideTimer(); });
+                });
+                heroSlider.addEventListener('mouseenter', stopSlideTimer);
+                heroSlider.addEventListener('mouseleave', startSlideTimer);
+            }
+
+            // Navbar Scroll
+            function handleNavbarScroll() {
+                if (window.scrollY > 50) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+            }
+            window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+            handleNavbarScroll();
+
+            // Mobile Menu
+            function toggleMobileMenu() {
+                navToggle.classList.toggle('active');
+                navLinks.classList.toggle('mobile-open');
+                document.body.style.overflow = navLinks.classList.contains('mobile-open') ? 'hidden' : '';
+            }
+            navToggle.addEventListener('click', toggleMobileMenu);
+            navLinkItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('mobile-open')) toggleMobileMenu();
+                });
+            });
+            document.addEventListener('click', (e) => {
+                if (navLinks.classList.contains('mobile-open') && !navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Active Nav Link - Scroll spy
+            const sections = document.querySelectorAll('section[id]');
+            function updateActiveNavLink() {
+                const scrollPosition = window.scrollY + 200;
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinkItems.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) link.classList.add('active');
+                        });
+                    }
+                });
+            }
+            window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+
+            // Smooth Scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const navbarHeight = navbar.offsetHeight;
+                        const targetPosition = targetElement.offsetTop - navbarHeight;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Scroll Reveal Animations
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { root: null, rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Video Modal
+            const videoUrl = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0';
+            function openVideoModal() {
+                modalVideo.src = videoUrl;
+                videoModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeVideoModal() {
+                videoModal.classList.remove('active');
+                modalVideo.src = '';
+                document.body.style.overflow = '';
+            }
+            playBtn.addEventListener('click', openVideoModal);
+            modalClose.addEventListener('click', closeVideoModal);
+            modalBackdrop.addEventListener('click', closeVideoModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && videoModal.classList.contains('active')) closeVideoModal();
+            });
+
+            // Portfolio Filter
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    portfolioItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            item.classList.remove('hidden');
+                            item.classList.add('show');
+                        } else {
+                            item.classList.remove('show');
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // FAQ Accordion
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    if (isActive) {
+                        item.classList.remove('active');
+                        question.setAttribute('aria-expanded', 'false');
+                    } else {
+                        item.classList.add('active');
+                        question.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            // Contact Form
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    const service = document.getElementById('service').value;
+                    const message = document.getElementById('message').value.trim();
+                    if (!name || !phone || !service) {
+                        showNotification('لطفاً تمام فیلدهای الزامی را پر کنید.', 'error');
+                        return;
+                    }
+                    const phoneRegex = /^[0-9۰-۹]{11}$/;
+                    const phoneDigits = phone.replace(/[۰-۹]/g, w => String.fromCharCode(w.charCodeAt(0) - 1728));
+                    if (!phoneRegex.test(phoneDigits)) {
+                        showNotification('لطفاً شماره تماس معتبر وارد کنید.', 'error');
+                        return;
+                    }
+                    const submitBtn = contactForm.querySelector('.form-submit');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.textContent = 'در حال ارسال...';
+                    submitBtn.disabled = true;
+                    setTimeout(() => {
+                        showNotification('درخواست شما با موفقیت ثبت شد. به زودی با شما تماس خواهیم گرفت.', 'success');
+                        contactForm.reset();
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                });
+            }
+
+            // Notification System
+            function showNotification(message, type) {
+                const existing = document.querySelector('.lumen-notification');
+                if (existing) existing.remove();
+                const notification = document.createElement('div');
+                notification.className = 'lumen-notification ' + type;
+                notification.innerHTML = '<span class="notification-icon">' + (type === 'success' ? '✓' : '✕') + '</span><span class="notification-message">' + message + '</span>';
+                notification.style.cssText = 'position: fixed; top: 100px; left: 50%; transform: translateX(-50%) translateY(-20px); background: ' + (type === 'success' ? 'rgba(201, 168, 124, 0.95)' : 'rgba(200, 80, 80, 0.95)') + '; color: ' + (type === 'success' ? '#0a0a0a' : '#fff') + '; padding: 16px 32px; border-radius: 4px; display: flex; align-items: center; gap: 12px; font-family: "Vazirmatn", sans-serif; font-size: 0.9rem; z-index: 9999; opacity: 0; transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); direction: rtl; min-width: 300px; justify-content: center;';
+                document.body.appendChild(notification);
+                requestAnimationFrame(() => {
+                    notification.style.opacity = '1';
+                    notification.style.transform = 'translateX(-50%) translateY(0)';
+                });
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(-50%) translateY(-20px)';
+                    setTimeout(() => notification.remove(), 400);
+                }, 4000);
+            }
+
+            // Gallery Lightbox
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+            galleryItems.forEach(img => {
+                img.addEventListener('click', function() {
+                    const lightbox = document.createElement('div');
+                    lightbox.className = 'lumen-lightbox';
+                    lightbox.innerHTML = '<div class="lightbox-backdrop"></div><div class="lightbox-content"><img src="' + this.src + '" alt="' + this.alt + '"><button class="lightbox-close" aria-label="بستن">✕</button></div>';
+                    lightbox.style.cssText = 'position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease;';
+                    const backdrop = lightbox.querySelector('.lightbox-backdrop');
+                    backdrop.style.cssText = 'position: absolute; inset: 0; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px);';
+                    const content = lightbox.querySelector('.lightbox-content');
+                    content.style.cssText = 'position: relative; z-index: 2; max-width: 90vw; max-height: 90vh;';
+                    const lightboxImg = lightbox.querySelector('img');
+                    lightboxImg.style.cssText = 'max-width: 100%; max-height: 90vh; object-fit: contain; border-radius: 4px;';
+                    const closeBtn = lightbox.querySelector('.lightbox-close');
+                    closeBtn.style.cssText = 'position: absolute; top: -50px; right: 0; background: none; border: none; color: #c9a87c; font-size: 24px; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;';
+                    document.body.appendChild(lightbox);
+                    document.body.style.overflow = 'hidden';
+                    requestAnimationFrame(() => { lightbox.style.opacity = '1'; });
+                    function closeLightbox() {
+                        lightbox.style.opacity = '0';
+                        setTimeout(() => { lightbox.remove(); document.body.style.overflow = ''; }, 400);
+                    }
+                    closeBtn.addEventListener('click', closeLightbox);
+                    backdrop.addEventListener('click', closeLightbox);
+                    document.addEventListener('keydown', function escHandler(e) {
+                        if (e.key === 'Escape') { closeLightbox(); document.removeEventListener('keydown', escHandler); }
+                    });
+                });
+            });
+
+            // Counter Animation
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const targetText = el.textContent;
+                        const hasPlus = targetText.includes('+');
+                        const targetNum = parseInt(targetText.replace(/[^0-9]/g, ''));
+                        let current = 0;
+                        const increment = targetNum / 60;
+                        const duration = 2000;
+                        const stepTime = duration / 60;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= targetNum) { current = targetNum; clearInterval(timer); }
+                            el.textContent = Math.floor(current).toLocaleString('fa-IR') + (hasPlus ? '+' : '');
+                        }, stepTime);
+                        counterObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            statNumbers.forEach(stat => counterObserver.observe(stat));
+
+            // Keyboard Navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Tab') document.body.classList.add('keyboard-navigation');
+            });
+            document.addEventListener('mousedown', () => {
+                document.body.classList.remove('keyboard-navigation');
+            });
+
+            // Reduced Motion
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-rotate').forEach(el => {
+                    el.classList.add('visible');
+                    el.style.transition = 'none';
+                });
+                const heroImg = document.querySelector('.hero-slide img');
+                if (heroImg) heroImg.style.animation = 'none';
+            }
+
+            console.log('%c LUMEN STUDIO ', 'background: #c9a87c; color: #0a0a0a; padding: 8px 16px; font-size: 14px; font-weight: bold;');
+            console.log('%c Luxury Photography Website ', 'color: #c9a87c; font-size: 12px;');
+        });
+    </script>
+</body>
+</html>
